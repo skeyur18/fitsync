@@ -1,14 +1,18 @@
 import React from "react";
-import { BrowserRouter, Routes as RouterRoutes, Route } from "react-router-dom";
+import { BrowserRouter, Routes as RouterRoutes, Route, Navigate } from "react-router-dom";
 import ScrollToTop from "components/ScrollToTop";
 import ErrorBoundary from "components/ErrorBoundary";
 import NotFound from "pages/NotFound";
-import VirtualGarden from './pages/virtual-garden';
-import PomodoroTimer from './pages/pomodoro-timer';
-import SettingsHub from './pages/settings-hub';
-import BreakSession from './pages/break-session';
-import DashboardHome from './pages/dashboard-home';
-import WellnessActions from './pages/wellness-actions';
+
+// New Fitness App Pages
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import GoalSetting from './pages/GoalSetting';
+import Home from './pages/Home';
+import Nutrition from './pages/Nutrition';
+import Workouts from './pages/Workouts';
+import Progress from './pages/Progress';
+import Profile from './pages/Profile';
 
 const Routes = () => {
   return (
@@ -16,13 +20,23 @@ const Routes = () => {
       <ErrorBoundary>
       <ScrollToTop />
       <RouterRoutes>
-        <Route path="/" element={<DashboardHome />} />
-        <Route path="/virtual-garden" element={<VirtualGarden />} />
-        <Route path="/pomodoro-timer" element={<PomodoroTimer />} />
-        <Route path="/settings-hub" element={<SettingsHub />} />
-        <Route path="/break-session" element={<BreakSession />} />
-        <Route path="/wellness-actions/:actionType" element={<WellnessActions />} />
-        <Route path="/dashboard-home" element={<DashboardHome />} />
+        {/* Redirect root to login */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        
+        {/* Authentication Routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/onboarding" element={<GoalSetting />} />
+        <Route path="/goal-setting" element={<GoalSetting />} />
+        
+        {/* Main App Routes */}
+        <Route path="/home" element={<Home />} />
+        <Route path="/nutrition" element={<Nutrition />} />
+        <Route path="/workouts" element={<Workouts />} />
+        <Route path="/progress" element={<Progress />} />
+        <Route path="/profile" element={<Profile />} />
+        
+        {/* 404 */}
         <Route path="*" element={<NotFound />} />
       </RouterRoutes>
       </ErrorBoundary>
